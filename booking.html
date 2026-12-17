@@ -1,32 +1,75 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Book a Consultation | Weight Wise SA</title>
-    <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Consultation | Weight Wise SA</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* ===== Booking page layout ===== */
+  .book-layout{padding:2.5rem var(--pad);background:var(--paper);display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:2.5rem;align-items:start;}
+  .book-card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:2rem;margin-bottom:1.5rem;}
+  .part-label{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--forest-lt,#40916c);margin-bottom:.35rem;}
+  .book-title{font-family:var(--display);font-size:1.6rem;font-weight:600;color:var(--charcoal);margin:0 0 .35rem;}
+  .book-sub{font-size:13px;color:var(--muted);line-height:1.7;margin:0 0 1.75rem;}
+  .book-card .bstep{padding-bottom:1.5rem;margin-bottom:1.5rem;border-bottom:1px solid var(--border);}
+  .book-card .bstep:last-child{padding-bottom:0;margin-bottom:0;border-bottom:0;}
+
+  /* Sidebar */
+  .book-sidebar{position:sticky;top:calc(var(--nav-h) + 1rem);}
+  .side-box{margin-top:.85rem;background:#fff;border:1px solid var(--border);border-radius:14px;padding:1.1rem 1.2rem;font-size:12px;color:var(--muted);line-height:1.7;}
+  .side-box h4{font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--charcoal);margin:0 0 .6rem;}
+  .side-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.5rem;}
+  .side-list li{display:flex;gap:.6rem;align-items:flex-start;}
+  .side-list .dot{flex:none;width:20px;height:20px;border-radius:50%;background:var(--mint-pale,#e3f4ea);color:var(--forest);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+  .side-contact{text-align:center;}
+  .side-contact a{color:var(--forest);font-weight:700;text-decoration:none;font-size:15px;}
+
+  /* Calendar: fix unreadable hover text */
+  .cal-d.avail{background:var(--pale);color:var(--forest);font-weight:700;}
+  .cal-d.avail:hover{background:var(--forest);color:#fff;}
+
+  /* Payment tabs icons */
+  .ptib-icon{font-size:1.3rem;margin-bottom:.2rem;}
+
+  /* Success overlay */
+  #suc-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;align-items:center;justify-content:center;padding:1.5rem;}
+  #suc-ov.show{display:flex;}
+  #suc-inner{background:#fff;border-radius:20px;padding:2.5rem 2rem;max-width:480px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.25);}
+  #suc-icon{font-size:3rem;margin-bottom:.85rem;}
+  #suc-title{font-size:1.3rem;font-weight:800;color:var(--charcoal);margin-bottom:.5rem;}
+  #suc-sub{font-size:13px;color:var(--muted);line-height:1.75;margin-bottom:1.25rem;}
+  #suc-close{background:var(--forest);color:#fff;border:none;border-radius:11px;padding:.7rem 2rem;font-size:14px;font-weight:700;cursor:pointer;margin-top:.75rem;}
+
+  /* Tablet and phone */
+  @media (max-width:980px){
+    .book-layout{grid-template-columns:1fr;gap:1.5rem;}
+    .book-sidebar{position:static;}
+  }
+  @media (max-width:560px){
+    .book-card{padding:1.25rem;border-radius:16px;}
+    .book-title{font-size:1.35rem;}
+  }
+</style>
 </head>
 
-<!-- ══════════════════════════════
-     BOOKING + PAY
-══════════════════════════════ -->
 <body>
 <nav>
- <a class="nav-logo" href="index.html">
+  <a class="nav-logo" href="index.html">
     <div class="nav-logo-mark">W</div>
     <div class="nav-logo-text">
       <strong>Weight Wise SA</strong>
-      <small> Weight Loss Care · Ballito</small>
+      <small>Weight Loss Care · Ballito</small>
     </div>
   </a>
 
   <div class="nav-links center" id="nav-links">
-    <a href="index.html"         data-page="homepage">Homepage</a>
-    <a href="about.html"        data-page="Meet the team">Meet the team</a>
-    <a href="services.html"     data-page="Our services">Our Services</a>
+    <a href="index.html" data-page="homepage">Homepage</a>
+    <a href="about.html" data-page="Meet the team">Meet the team</a>
+    <a href="services.html" data-page="Our services">Our Services</a>
     <a href="review.html" data-page="testimonials">Reviews</a>
-    <a href="contact.html"      data-page="contact">Contact</a>
-    <a href="booking.html"      data-page="Programmes & booking" class="active">Programmes &amp; Booking</a>
+    <a href="contact.html" data-page="contact">Contact</a>
+    <a href="booking.html" data-page="Programmes & booking" class="active">Programmes &amp; Booking</a>
   </div>
 
   <div class="nav-right">
@@ -43,15 +86,15 @@
     <div>
       <div class="eyebrow" style="color:var(--mint);">Book &amp; Pay Online</div>
       <h1 style="font-family:var(--display);font-size:2.8rem;font-weight:700;color:#fff;line-height:1.1;margin-bottom:.4rem;">Schedule Your <em style="color:var(--mint);">Appointment</em></h1>
-      <p style="font-size:13.5px;color:rgba(255,255,255,.6);">In-person at Ballito or virtual nationwide · Secure online payment below</p>
+      <p style="font-size:13.5px;color:rgba(255,255,255,.7);">In-person at Ballito or virtual nationwide · Secure online payment below</p>
     </div>
     <div style="text-align:right;">
-      <div style="font-size:10px;color:rgba(255,255,255,.45);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:3px;">Prefer to call?</div>
-      <div style="font-size:1.5rem;font-weight:700;color:var(--gold);">065 989 3363</div>
+      <div style="font-size:10px;color:rgba(255,255,255,.55);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:3px;">Prefer to call?</div>
+      <a href="tel:0659893363" style="font-size:1.5rem;font-weight:700;color:var(--gold);text-decoration:none;">065 989 3363</a>
     </div>
   </div>
 
-  <!-- ── QUESTIONNAIRE BANNER ── -->
+  <!-- QUESTIONNAIRE BANNER -->
   <div style="background:linear-gradient(135deg,rgba(70,146,145,.12),rgba(70,94,109,.08));border-bottom:1px solid var(--border);padding:1.25rem var(--pad);">
     <div style="max-width:900px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;">
       <div style="display:flex;align-items:center;gap:.85rem;">
@@ -67,15 +110,20 @@
         Start Questionnaire →
       </a>
     </div>
-  </div> 
+  </div>
 
   <!-- MAIN GRID -->
-  <div style="padding:2.5rem var(--pad);background:var(--paper);display:grid;grid-template-columns:1fr 340px;gap:2.5rem;align-items:start;">
+  <div class="book-layout">
+
     <!-- LEFT -->
     <div>
-      <!-- Step 1: Booking -->
-      <div style="background:#fff;border:1px solid var(--border);border-radius:20px;padding:2rem;margin-bottom:1.5rem;">
-        <h2 style="font-family:var(--display);font-size:1.6rem;font-weight:600;color:var(--charcoal);margin-bottom:1.5rem;">Step 1: Schedule Your Visit</h2>
+
+      <!-- Part 1: Booking -->
+      <div class="book-card">
+        <div class="part-label">Part 1 of 2</div>
+        <h2 class="book-title">Schedule Your Visit</h2>
+        <p class="book-sub">Choose how, when and tell us a little about you.</p>
+
         <div class="bstep">
           <div class="bstep-num">1</div>
           <div style="flex:1"><h4>Appointment Type</h4><p>How would you like to meet?</p>
@@ -95,15 +143,17 @@
             </div>
           </div>
         </div>
+
         <div class="bstep">
           <div class="bstep-num">2</div>
           <div style="flex:1"><h4>Choose a Date</h4><p>Weekdays only · Saturdays 09:00 - 13:00</p>
             <div style="margin-top:.85rem;">
-              <div class="cal-hdr"><button class="cal-nav" onclick="changeMonth(-1)">‹</button><h4 id="cal-title">March 2026</h4><button class="cal-nav" onclick="changeMonth(1)">›</button></div>
+              <div class="cal-hdr"><button class="cal-nav" onclick="changeMonth(-1)" aria-label="Previous month">‹</button><h4 id="cal-title">March 2026</h4><button class="cal-nav" onclick="changeMonth(1)" aria-label="Next month">›</button></div>
               <div class="cal-grid" id="cal-grid"></div>
             </div>
           </div>
         </div>
+
         <div class="bstep">
           <div class="bstep-num">3</div>
           <div style="flex:1"><h4>Choose a Time</h4><p>Greyed out = unavailable</p>
@@ -127,64 +177,45 @@
             </div>
           </div>
         </div>
+
         <div class="bstep">
           <div class="bstep-num">4</div>
           <div style="flex:1"><h4>Your Details</h4><p>We'll send a confirmation to your email.</p>
             <div style="margin-top:.9rem;">
               <div class="fr" style="margin-bottom:.75rem;">
-                <div class="fg fg-lt"><label>First Name</label><input type="text" id="b-fname" placeholder="First name"></div>
-                <div class="fg fg-lt"><label>Last Name</label><input type="text" id="b-lname" placeholder="Last name"></div>
+                <div class="fg fg-lt"><label for="b-fname">First Name</label><input type="text" id="b-fname" placeholder="First name"></div>
+                <div class="fg fg-lt"><label for="b-lname">Last Name</label><input type="text" id="b-lname" placeholder="Last name"></div>
               </div>
               <div class="fr" style="margin-bottom:.75rem;">
-                <div class="fg fg-lt"><label>Email</label><input type="email" id="b-email" placeholder="your@email.com"></div>
-                <div class="fg fg-lt"><label>Phone</label><input type="tel" id="b-phone" placeholder="0XX XXX XXXX"></div>
+                <div class="fg fg-lt"><label for="b-email">Email</label><input type="email" id="b-email" placeholder="your@email.com"></div>
+                <div class="fg fg-lt"><label for="b-phone">Phone</label><input type="tel" id="b-phone" placeholder="0XX XXX XXXX"></div>
               </div>
-              <div class="fg fg-lt" style="margin-bottom:.75rem;"><label>Reason for Visit</label><select id="b-reason"><option value="">Select reason</option><option>Weight Loss Consultation</option><option>General Check-Up</option><option>Follow-Up</option><option>GLP-1 Program</option><option>Blood Test Review</option><option>Sick Note</option><option>Other</option></select></div>
-              <div class="fg fg-lt"><label>Notes (optional)</label><textarea id="b-notes" style="background:var(--paper);border:1.5px solid var(--border);border-radius:9px;padding:10px 13px;color:var(--charcoal);font-size:13px;font-family:var(--body);width:100%;outline:none;resize:vertical;min-height:70px;" placeholder="Any information Dr Phiri should know..."></textarea></div>
+              <div class="fg fg-lt" style="margin-bottom:.75rem;"><label for="b-reason">Reason for Visit</label><select id="b-reason"><option value="">Select reason</option><option>Weight Loss Consultation</option><option>General Check-Up</option><option>Follow-Up</option><option>GLP-1 Program</option><option>Blood Test Review</option><option>Sick Note</option><option>Other</option></select></div>
+              <div class="fg fg-lt"><label for="b-notes">Notes (optional)</label><textarea id="b-notes" style="background:var(--paper);border:1.5px solid var(--border);border-radius:9px;padding:10px 13px;color:var(--charcoal);font-size:13px;font-family:var(--body);width:100%;outline:none;resize:vertical;min-height:70px;" placeholder="Any information Dr Phiri should know..."></textarea></div>
             </div>
           </div>
         </div>
       </div>
 
-  <!-- Step 2: Payment -->
+      <!-- Part 2: Payment -->
       <div class="pay-inbook">
-        <h3>Step 2: Pay for Your Programme</h3>
+        <div class="part-label">Part 2 of 2</div>
+        <h3>Choose Your Programme &amp; Pay</h3>
         <p>Select your plan and complete payment securely below.</p>
         <div class="plan-pills">
-          <div class="plan-pill sel" onclick="inbookPickPlan(this,'Foundation','1500',6)"><div class="pp-name">Foundation</div><div class="pp-price">R1,500</div><div style="font-size:10px;color:var(--muted);">per month</div></div>
-          <div class="plan-pill" onclick="inbookPickPlan(this,'Premium','3500',6)"><div class="pp-name">Premium</div><div class="pp-price">R3,500</div><div style="font-size:10px;color:var(--muted);">per month</div></div>
-          <div class="plan-pill" onclick="inbookPickPlan(this,'Executive','10000',6)"><div class="pp-name">Executive</div><div class="pp-price">R10,000</div><div style="font-size:10px;color:var(--muted);">per month</div></div>
-          <div class="plan-pill" onclick="inbookPickPlan(this,'Consultation','500',1)"><div class="pp-name">Consultation</div><div class="pp-price">R500</div><div style="font-size:10px;color:var(--muted);">Once-off</div></div>
+          <div class="plan-pill sel" onclick="inbookPickPlan(this,'Foundation','2500',6)"><div class="pp-name">Foundation</div><div class="pp-price">R2,500.00</div><div style="font-size:10px;color:var(--muted);">per month</div></div>
+          <div class="plan-pill" onclick="inbookPickPlan(this,'Premium','5000',6)"><div class="pp-name">Premium</div><div class="pp-price">R5,000.00</div><div style="font-size:10px;color:var(--muted);">per month</div></div>
+          <div class="plan-pill" onclick="inbookPickPlan(this,'Executive','10000',6)"><div class="pp-name">Executive</div><div class="pp-price">R10,000.00</div><div style="font-size:10px;color:var(--muted);">per month</div></div>
+          <div class="plan-pill" onclick="inbookPickPlan(this,'Consultation','500',1)"><div class="pp-name">Consultation</div><div class="pp-price">R500.00</div><div style="font-size:10px;color:var(--muted);">Once-off</div></div>
         </div>
-        <div class="inc-box"><div class="inc-box-title"> Included - <span id="ib-plan-name">Foundation Plan</span></div><ul id="ib-inc-list" style="padding:0;margin:0;"></ul></div>
+        <div class="inc-box"><div class="inc-box-title">Included - <span id="ib-plan-name">Foundation Plan</span></div><ul id="ib-inc-list" style="padding:0;margin:0;"></ul></div>
+
         <div class="ptabs" style="margin-top:1.25rem;">
-          <div class="ptab" style="opacity:.45;cursor:not-allowed;position:relative;" title="Coming Soon">
-            <div class="ptib-icon"></div>
-            <div class="ptib-name">Card</div>
-            <div style="position:absolute;top:-7px;right:-7px;background:#6b7280;color:#fff;font-size:9px;font-weight:800;padding:2px 6px;border-radius:20px;letter-spacing:.5px;white-space:nowrap;">SOON</div>
-          </div>
-          <div class="ptab sel" onclick="ibPickMethod(this,'eft')"><div class="ptib-icon"></div><div class="ptib-name">EFT</div></div>
-          <div class="ptab" style="opacity:.45;cursor:not-allowed;position:relative;" title="Coming Soon">
-            <div class="ptib-icon"></div>
-            <div class="ptib-name">SnapScan</div>
-            <div style="position:absolute;top:-7px;right:-7px;background:#6b7280;color:#fff;font-size:9px;font-weight:800;padding:2px 6px;border-radius:20px;letter-spacing:.5px;white-space:nowrap;">SOON</div>
-          </div>
-          <div class="ptab" onclick="ibPickMethod(this,'paylater')"><div class="ptib-icon"></div><div class="ptib-name">Pay Later</div></div>
+          <div class="ptab sel" onclick="ibPickMethod(this,'eft')"><div class="ptib-icon">🏦</div><div class="ptib-name">EFT</div></div>
+          <div class="ptab" onclick="ibPickMethod(this,'paylater')"><div class="ptib-icon">🕐</div><div class="ptib-name">Pay Later</div></div>
         </div>
-        <!-- Card (disabled — coming soon) -->
-        <div id="ib-card-sec" style="display:none;">
-          <div class="card-vis">
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;"><div class="c-chip"></div><div class="c-mc"><span class="c1"></span><span class="c2"></span></div></div>
-            <div class="c-num" id="ib-d-num">•••• •••• •••• ••••</div>
-            <div class="c-bot"><div><div class="c-lbl">Card Holder</div><div class="c-val" id="ib-d-name">YOUR NAME</div></div><div><div class="c-lbl">Expires</div><div class="c-val" id="ib-d-exp">MM / YY</div></div></div>
-          </div>
-          <div class="pfi"><label>Cardholder Name</label><input type="text" placeholder="As on your card" oninput="document.getElementById('ib-d-name').textContent=this.value||'YOUR NAME'"></div>
-          <div class="pfi"><label>Card Number</label><input type="text" placeholder="1234 5678 9012 3456" maxlength="19" oninput="ibFmtCard(this)"></div>
-          <div class="pfr"><div class="pfi"><label>Expiry</label><input type="text" placeholder="MM / YY" maxlength="7" oninput="ibFmtExp(this)"></div><div class="pfi"><label>CVV</label><input type="text" placeholder="•••" maxlength="4"></div></div>
-          <div class="secure-badge"> <span>256-bit SSL encryption. Card details are never stored.</span></div>
-          <button class="pay-submit" onclick="doBookingAndPay('card')"> Confirm &amp; Pay <span id="ib-btn-amt">R1,500</span></button>
-        </div>
-        <!-- EFT — shown by default -->
+
+        <!-- EFT (shown by default) -->
         <div id="ib-eft-sec">
           <p style="font-size:13px;color:var(--muted);margin-bottom:.9rem;line-height:1.7;">Use the details below. Reference: <strong style="color:var(--charcoal);">Your Name + Plan</strong></p>
           <div class="eft-box">
@@ -195,20 +226,14 @@
             <div class="er"><span>Branch Code</span><span>580105</span></div>
             <div class="er"><span>Reference</span><span>YourName + Plan</span></div>
           </div>
-          <button class="pay-submit" style="margin-top:.9rem;" onclick="doBookingAndPay('eft')"> Confirm Booking &amp; Email EFT Details</button>
+          <button class="pay-submit" style="margin-top:.9rem;" onclick="doBookingAndPay('eft')">Confirm Booking &amp; Email EFT Details</button>
         </div>
-        <!-- SnapScan (disabled — coming soon) -->
-        <div id="ib-ss-sec" style="display:none;text-align:center;padding:1.25rem 0;">
-          <p style="font-size:14px;font-weight:700;color:var(--charcoal);margin-bottom:.3rem;">Scan to Pay with SnapScan</p>
-          <p style="font-size:12.5px;color:var(--muted);margin-bottom:1.25rem;">Search <strong>"Dr Phiri Ballito"</strong> in the SnapScan app.</p>
-          <div style="width:150px;height:150px;background:var(--paper);border:2px solid var(--border);border-radius:12px;margin:0 auto 1.25rem;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;"><span style="font-size:2rem;">QR</span><span style="font-size:9px;color:var(--muted);font-weight:700;letter-spacing:1px;">DR PHIRI BALLITO</span></div>
-          <button class="pay-submit" style="max-width:300px;margin:0 auto;" onclick="doBookingAndPay('snapscan')"> Confirm Booking &amp; Payment Done</button>
-        </div>
+
         <!-- Pay Later -->
         <div id="ib-pl-sec" style="display:none;">
           <div style="background:linear-gradient(135deg,rgba(27,67,50,.06),rgba(64,145,108,.08));border:1.5px solid rgba(27,67,50,.18);border-radius:16px;padding:1.5rem 1.6rem;margin-bottom:1rem;">
             <div style="display:flex;align-items:flex-start;gap:.85rem;">
-              <div style="font-size:1.8rem;flex-shrink:0;"></div>
+              <div style="font-size:1.8rem;flex-shrink:0;">🕐</div>
               <div>
                 <div style="font-size:14px;font-weight:700;color:var(--charcoal);margin-bottom:.35rem;">Pay After Your Consultation</div>
                 <p style="font-size:12.5px;color:var(--muted);line-height:1.75;margin:0;">Book your appointment now and pay at the end of your consultation via card, EFT, or cash. Dr Phiri will be notified that payment is due on the day.</p>
@@ -216,9 +241,9 @@
             </div>
           </div>
           <div style="background:#fffbe6;border:1.5px solid #f5c842;border-radius:12px;padding:1rem 1.2rem;margin-bottom:1rem;font-size:12.5px;color:#7a6000;line-height:1.75;">
-             <strong>Please note:</strong> By confirming, you agree to settle the consultation fee on the day. Cancellations must be made at least 24 hours in advance.
+            <strong>Please note:</strong> By confirming, you agree to settle the consultation fee on the day. Cancellations must be made at least 24 hours in advance.
           </div>
-          <button class="pay-submit" style="background:var(--forest);" onclick="doBookingAndPay('paylater')"> Confirm Booking, Pay on the Day</button>
+          <button class="pay-submit" style="background:var(--forest);" onclick="doBookingAndPay('paylater')">Confirm Booking, Pay on the Day</button>
         </div>
       </div>
     </div>
@@ -232,68 +257,73 @@
         <div class="si"><span class="si-lbl">Time</span><span class="si-val" id="sum-time">Select a time</span></div>
         <div class="si"><span class="si-lbl">Location</span><span class="si-val">Ballito, KZN</span></div>
         <div class="si"><span class="si-lbl">Programme</span><span class="si-val" id="sum-plan">Foundation Plan</span></div>
-        <div class="sum-total"><span>Total to Pay</span><strong id="sum-total-amt">R1,500</strong></div>
-      </div>
-      <button class="book-confirm-btn" onclick="doBookingAndPay('card')"> Confirm Booking</button>
-      <div style="margin-top:.85rem;background:#fff;border:1px solid var(--border);border-radius:14px;padding:1.1rem;text-align:center;font-size:11.5px;color:var(--muted);line-height:1.85;">
-         Secure &amp; confidential<br>
-         Receipt emailed on payment<br>
-         Cancel 24hrs before<br><br>
-        <strong style="color:var(--charcoal);">Questions?</strong><br>
-        <a href="tel:0659893363" style="color:var(--forest);font-weight:700;">065 989 3363</a>
+        <div class="sum-total"><span>Total to Pay</span><strong id="sum-total-amt">R2,500</strong></div>
       </div>
 
-      <!-- Questionnaire reminder in sidebar -->
-      <div style="margin-top:.85rem;background:linear-gradient(135deg,rgba(70,146,145,.12),rgba(70,94,109,.08));border:1px solid rgba(70,146,145,.25);border-radius:14px;padding:1.1rem;text-align:center;">
-        <div style="font-size:1.3rem;margin-bottom:.35rem;">📋</div>
-        <div style="font-size:12px;font-weight:700;color:var(--charcoal);margin-bottom:.25rem;">Health Questionnaire</div>
-        <div style="font-size:11px;color:var(--muted);margin-bottom:.75rem;line-height:1.6;">Please complete this before your appointment so Dr Phiri can personalise your care.</div>
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdE4LwHMtT0Q1A9ZmP1G1PPhGhRT8KzXJ5v40d07uanrvkQPQ/viewform" target="_blank" rel="noopener"
-           style="display:block;background:var(--forest);color:#fff;padding:.55rem 1rem;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;transition:opacity .2s;"
-           onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">
-          Complete Now →
-        </a>
+      <!-- Uses whichever payment method is currently selected -->
+      <button class="book-confirm-btn" onclick="confirmFromSidebar()">Confirm Booking</button>
+
+      <div class="side-box">
+        <h4>What happens next</h4>
+        <ul class="side-list">
+          <li><span class="dot">1</span><span>We email you a confirmation.</span></li>
+          <li><span class="dot">2</span><span>Complete your health questionnaire.</span></li>
+          <li><span class="dot">3</span><span>Meet Dr Phiri and the team.</span></li>
+        </ul>
+      </div>
+
+      <div class="side-box">
+        <ul class="side-list">
+          <li><span class="dot">✓</span><span>Secure &amp; confidential</span></li>
+          <li><span class="dot">✓</span><span>Receipt emailed on payment</span></li>
+          <li><span class="dot">✓</span><span>Free cancellation up to 24 hours before</span></li>
+        </ul>
+      </div>
+
+      <div class="side-box side-contact">
+        <strong style="color:var(--charcoal);">Questions?</strong><br>
+        <a href="tel:0659893363">065 989 3363</a>
       </div>
 
       <div style="margin-top:.85rem;background:var(--forest);border-radius:14px;padding:1.1rem;text-align:center;">
         <div style="font-size:10.5px;color:var(--mint);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:.65rem;">Follow Us</div>
         <div style="display:flex;justify-content:center;gap:8px;">
-          <a href="https://instagram.com/drphiri_gp?igsh=MWN3Mm5mbnNwc2dncw%3D%3D&utm_source=qr" target="_blank" rel="noopener" class="f-soc">📸</a>
-          <a href="https://facebook.com/share/17Q68f3D3c/?mibextid=wwXlfr"  target="_blank" rel="noopener" class="f-soc">👥</a>
-          <a href="https://tiktok.com/@drphiri_?_r=1&_t=ZS-95zulQxkQez"    target="_blank" rel="noopener" class="f-soc">🎵</a>
-          <a href="https://wa.me/27659893363" target="_blank" rel="noopener" class="f-soc">💬</a>
+          <a href="https://instagram.com/drphiri_gp?igsh=MWN3Mm5mbnNwc2dncw%3D%3D&utm_source=qr" target="_blank" rel="noopener" class="f-soc" aria-label="Instagram">📸</a>
+          <a href="https://facebook.com/share/17Q68f3D3c/?mibextid=wwXlfr" target="_blank" rel="noopener" class="f-soc" aria-label="Facebook">👥</a>
+          <a href="https://tiktok.com/@drphiri_?_r=1&_t=ZS-95zulQxkQez" target="_blank" rel="noopener" class="f-soc" aria-label="TikTok">🎵</a>
+          <a href="https://wa.me/27659893363" target="_blank" rel="noopener" class="f-soc" aria-label="WhatsApp">💬</a>
         </div>
       </div>
     </div>
   </div>
 
-  <style>
-  /* Available calendar day highlight */
-  .cal-d.avail { background: var(--pale); color: var(--forest); font-weight: 700; }
-  .cal-d.avail:hover { background: var(--forest); color: #228B22; }
-  /* Success overlay */
-  #suc-ov { display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;align-items:center;justify-content:center;padding:1.5rem; }
-  #suc-ov.show { display:flex; }
-  #suc-inner { background:#fff;border-radius:20px;padding:2.5rem 2rem;max-width:480px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.25); }
-  #suc-icon  { font-size:3rem;margin-bottom:.85rem; }
-  #suc-title { font-size:1.3rem;font-weight:800;color:var(--charcoal);margin-bottom:.5rem; }
-  #suc-sub   { font-size:13px;color:var(--muted);line-height:1.75;margin-bottom:1.25rem; }
-  #suc-close { background:var(--forest);color:#fff;border:none;border-radius:11px;padding:.7rem 2rem;font-size:14px;font-weight:700;cursor:pointer;margin-top:.75rem; }
-</style>
-
-<!-- Success Overlay -->
-<div id="suc-ov">
-  <div id="suc-inner">
-    <div id="suc-icon">✅</div>
-    <div id="suc-title">Booking Confirmed!</div>
-    <div id="suc-sub">Dr Phiri's team will be in touch soon.</div>
-    <button id="suc-close" onclick="closeSuccess()">Back to Home</button>
+  <!-- Success Overlay -->
+  <div id="suc-ov">
+    <div id="suc-inner">
+      <div id="suc-icon">✅</div>
+      <div id="suc-title">Booking Confirmed!</div>
+      <div id="suc-sub">Dr Phiri's team will be in touch soon.</div>
+      <button id="suc-close" onclick="closeSuccess()">Back to Home</button>
+    </div>
   </div>
-</div>
 
-  <footer><div class="f-logo">Dr M Phiri · <span>Medical Weight Loss</span></div><div class="f-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="contact.html">Contact</a></div><div class="f-social"><a class="f-soc" href="https://instagram.com" target="_blank" rel="noopener">📸</a><a class="f-soc" href="https://wa.me/27659893363" target="_blank" rel="noopener">💬</a></div><p>© 2025 Dr M Phiri · Ballito</p></footer>
+  <footer>
+    <div class="f-logo">Weight Wise SA · <span>Founded by Dr M Phiri</span></div>
+    <div class="f-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="review.html">Reviews</a><a href="contact.html">Contact</a></div>
+    <div class="f-social"><a class="f-soc" href="https://instagram.com/drphiri_gp?igsh=MWN3Mm5mbnNwc2dncw%3D%3D&utm_source=qr" target="_blank" rel="noopener">📸</a><a class="f-soc" href="https://wa.me/27659893363" target="_blank" rel="noopener">💬</a></div>
+    <p>© 2026 Weight Wise SA · Ballito, KZN</p>
+  </footer>
 </div><!-- /page-booking -->
+
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script src="js.asset/script.js"></script>
+<script>
+  // Sidebar "Confirm Booking" follows the payment method the patient selected
+  function confirmFromSidebar() {
+    var sel = document.querySelector('.ptab.sel .ptib-name');
+    var name = sel ? sel.textContent.trim().toLowerCase() : 'eft';
+    doBookingAndPay(name === 'pay later' ? 'paylater' : 'eft');
+  }
+</script>
 </body>
 </html>
