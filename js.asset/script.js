@@ -1,39 +1,30 @@
 const PLANS = [
   {
-    name: "Foundation", price: "1,500", raw: 1500, duration: "3-6 months", featured: false,
-    features: ["Full blood panel", "In-depth lifestyle and medical assessment", "Personalised action plan", "Nutrition guidance", "Monthly Follow up", "Medical weight loss support if clinically indicated"],
+    name: "Foundation", price: "2,500.00", raw: 2500.00, duration: "6-12 p/month", featured: false,
+    features: ["Full blood panel", "Lifestyle and medical assessment", "Nutrition guidance", "Monthly Follow up", "Weight loss medication"],
     suitability: "Built for clients who want structure, medical guidance, and steady accountability. Who it is suitable for: Best for teachers, nurses, receptionists, administrators, retail managers, shift workers, and early-career professionals who want expert direction without a premium-level spend."
   },
   {
-    name: "Premium", price: "3,500", raw: 3500, duration: "6-12 months", featured: true, badge: "Most Popular",
-    features: ["Everything in Foundation", "Monthly follow ups & accountability checks", "Grocery Guide", "Personalised Meal plan and workout plan with video demonstration", "Supplement Guide", "Full GLP-1 Program"],
+    name: "Premium", price: "5000.00", raw: 5000.00, duration: "6-12 p/month", featured: true, badge: "Most Popular",
+    features: ["Full Blood Panel","Medical Assessment", "Monthly follow ups & accountability check-ins", "Personalised meal plan", "Behavioral support", "Monthly Supplement allocation", "Full GLP-1 Program"],
     suitability: "More personalised support with stronger structure. Built for clients who want a tailored plan, better accountability, and easier day-to-day execution. Who is it suitable for: Best for managers, business owners, office professionals, sales representatives, consultants, and busy parents who need more support and customisation."
   },
   {
-    name: "Executive", price: "10,000", raw: 10000, duration: "6-12 months", featured: false,
-    features: ["Everything in Premium", "Dietician support", "Full doctor-led medical weight loss programme", "Gene-testing", "Monthly supplement allocation", "Premium Follow up support"],
+    name: "Executive", price: "10,000.00", raw: 10000.00, duration: "6-12 p/month", featured: false,
+     features: ["Personalised meal plan", "Medical assessment", "Full blood panel", "GLP-1 program", "Monthly supplement allocation", "Training plan & guidance", "Genetic testing"],
     suitability: "Premium high-touch metabolic care. Built for clients who want the highest level of doctor-led support, convenience, and precision. Who it is suitable for: Best for executives, entrepreneurs, doctors, directors, and other high-performance professionals who want a premium service around a demanding schedule."
   }
 ];
 
-const TESTS = [
-  {name:'Nomsa K.',sub:'Lost 18kg · Premium Plan',bg:'#2D6A4F',s:5,t:"Dr Phiri completely changed how I think about weight loss. He found out I had insulin resistance, something no one had checked before."},
-  {name:'Priya M.',sub:'Lost 12kg · Foundation Plan',bg:'#C9A84C',s:5,t:"I've tried every diet. Dr Phiri's approach is different, it's medical. He addresses the actual reason you gain weight. Not just telling you to eat less. Incredible."},
-  {name:'Thabo D.',sub:'Lost 22kg · Executive Plan',bg:'#1B4332',s:5,t:"Worth every rand. Gene testing revealed a genetic obesity marker. With the tailored GLP-1 programme I've lost 22kg and feel better than I have in 15 years."},
-  {name:'Liezel V.',sub:'PCOS Weight Loss',bg:'#40916C',s:5,t:"PCOS made weight loss impossible for me. Dr Phiri treated my hormones first. The weight started dropping naturally. I'm genuinely emotional about my progress."},
-  {name:'Craig S.',sub:'Virtual · Cape Town',bg:'#2D6A4F',s:5,t:"I'm in Cape Town and did everything virtually. Seamless, blood tests at a local lab, all consults on video. Dr Phiri is thorough, kind, and professional."},
-  {name:'Fatima A.',sub:'Lost 9kg · Budget Plan',bg:'#74C69D',s:5,t:"Started with the Budget Plan and results exceeded all my expectations. The meal plan was realistic and practical. I recommend Dr Phiri to absolutely everyone."}
-];
-
 const PF = {
-  Foundation: ["Full blood panel", "In-depth lifestyle and medical assessment", "Personalised action plan", "Nutrition guidance", "Workout plan", "Monthly Follow up", "Medical weight loss support if clinically indicated"],
-  Premium: ["Everything in Foundation", "Body Composition Scan", "Grocery Guide", "Personalised Meal plan", "Supplement Guide", "More tailored progress support"],
-  Executive: ["Everything in Premium", "Dietician support", "Full doctor-led medical weight loss programme", "Gene-testing", "Monthly supplement allocation", "Premium Follow up support"],
+  Foundation: ["Full blood panel", "Lifestyle and medical assessment", "Nutrition guidance", "Monthly Follow up", "Weight loss medication"],
+  Premium: ['Full Blood Panel','Medical Assessment', "Monthly follow ups & accountability check-ins", "Personalised meal plan", "Behavioral support", "Monthly Supplement allocation", "Full GLP-1 Program"],
+  Executive: ['Personalised meal plan', 'Medical assessment', 'Full blood panel ', 'GLP-1 program', "Monthly supplement allocation", 'Training plan & guidance', 'Genetic testing'],
   Consultation: ['30-minute consultation','Medical assessment','Prescription if required','Referral if needed'],
   Important: ['Medication is prescribed only when clinically appropriate after assessment','Programmes are designed to support sustainable progress, not quick fixes','Results vary between individuals depending on medical factors, adherence, lifestyle, and response to treatment.','Supplements and treatment recommendations are tailored to the individual package and clinical need']
 };
 
-let curPlan = { name: 'Foundation', amount: '1500', months: "3-6 months" };
+let curPlan = { name: 'Foundation', amount: '2500.00', months: "6-12 p/month" };
 let calM = new Date().getMonth();
 let calY = new Date().getFullYear();
 
@@ -506,4 +497,93 @@ document.addEventListener('DOMContentLoaded', function () {
       inbookUpdatePlan('Foundation', '1500', '3-6 months');
     }
   })();
+
+  
+
+  
+  /* ===== Google reviews (review.html only) ===== */
+
+ (function () {
+  var grid = document.getElementById("all-testimonials");
+  var writeLink = document.getElementById("g-write");
+  if (!grid || !writeLink) return; // not on the reviews page
+
+  // 1) Your Google Place ID (starts with ChIJ)
+  var PLACE_ID = "YOUR_GOOGLE_PLACE_ID";
+  // 2) Your Cloudflare Worker URL
+  var REVIEWS_ENDPOINT = "https://YOUR-WORKER.workers.dev";
+
+  writeLink.href = "https://search.google.com/local/writereview?placeid=" + encodeURIComponent(PLACE_ID);
+
+  function stars(n) {
+    var full = Math.round(n);
+    return "★★★★★".slice(0, full) + "☆☆☆☆☆".slice(0, 5 - full);
+  }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+
+  function render(data) {
+    var reviews = (data.reviews || []).filter(function (r) { return r.text && r.text.text; });
+    if (!reviews.length) return; // keep existing testimonials as fallback
+
+    grid.innerHTML = "";
+    reviews.forEach(function (r) {
+      var a = r.authorAttribution || {};
+      var card = el("article", "g-card");
+      var head = el("div", "g-card-head");
+
+      if (a.photoUri) {
+        var img = el("img", "g-avatar");
+        img.src = a.photoUri;
+        img.alt = "";
+        img.referrerPolicy = "no-referrer";
+        img.loading = "lazy";
+        head.appendChild(img);
+      } else {
+        head.appendChild(el("div", "g-avatar"));
+      }
+
+      var who = el("div");
+      var name = el(a.uri ? "a" : "div", "g-name", a.displayName || "Google user");
+      if (a.uri) { name.href = a.uri; name.target = "_blank"; name.rel = "noopener"; }
+      who.appendChild(name);
+      who.appendChild(el("div", "g-time", r.relativePublishTimeDescription || ""));
+      head.appendChild(who);
+
+      card.appendChild(head);
+      card.appendChild(el("div", "g-stars", stars(r.rating || 5)));
+      card.appendChild(el("p", "g-text", r.text.text));
+      card.appendChild(el("div", "g-source", "Posted on Google"));
+      grid.appendChild(card);
+    });
+
+    if (data.rating) {
+      document.getElementById("g-rating").textContent = data.rating.toFixed(1);
+      document.getElementById("g-rating-stars").textContent = stars(data.rating);
+      document.getElementById("g-count").textContent = (data.userRatingCount || reviews.length) + " Google reviews";
+      document.getElementById("g-score").hidden = false;
+    }
+    if (data.googleMapsUri) {
+      var all = document.getElementById("g-all");
+      all.href = data.googleMapsUri;
+      all.hidden = false;
+    }
+  }
+
+  // Wait for the page to finish so Google reviews replace any placeholder testimonials
+  window.addEventListener("load", function () {
+    if (PLACE_ID.indexOf("YOUR_") === 0 || REVIEWS_ENDPOINT.indexOf("YOUR-") !== -1) return;
+    fetch(REVIEWS_ENDPOINT + "?placeId=" + encodeURIComponent(PLACE_ID))
+      .then(function (res) { if (!res.ok) throw new Error(res.status); return res.json(); })
+      .then(render)
+      .catch(function (err) { console.warn("Google reviews unavailable:", err); });
+  });
+})();
+
+
 });
